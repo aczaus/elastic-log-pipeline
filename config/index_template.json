@@ -1,0 +1,9 @@
+{
+  "index_patterns": ["logs-webtraffic-*"],
+  "data_stream": {},
+  "composed_of": ["logs-webtraffic-mappings", "logs-webtraffic-settings"],
+  "priority": 200,
+  "meta": {
+    "description": "Template for ECS-formatted web traffic logs"
+  }
+}

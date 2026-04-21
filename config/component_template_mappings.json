@@ -1,0 +1,102 @@
+{
+  "template": {
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "@timestamp":            { "type": "date" },
+        "message":               { "type": "text" },
+
+        "event": {
+          "properties": {
+            "dataset":           { "type": "keyword" },
+            "module":            { "type": "keyword" },
+            "outcome":           { "type": "keyword" },
+            "duration":          { "type": "long" }
+          }
+        },
+
+        "http": {
+          "properties": {
+            "request": {
+              "properties": {
+                "method":        { "type": "keyword" },
+                "referrer":      { "type": "keyword" },
+                "bytes":         { "type": "long" }
+              }
+            },
+            "response": {
+              "properties": {
+                "status_code":   { "type": "integer" },
+                "bytes":         { "type": "long" }
+              }
+            },
+            "version":           { "type": "keyword" }
+          }
+        },
+
+        "url": {
+          "properties": {
+            "path":              { "type": "keyword" },
+            "domain":            { "type": "keyword" },
+            "full":              { "type": "keyword" }
+          }
+        },
+
+        "client": {
+          "properties": {
+            "ip":                { "type": "ip" },
+            "geo": {
+              "properties": {
+                "country_iso_code": { "type": "keyword" },
+                "country_name":     { "type": "keyword" },
+                "city_name":        { "type": "keyword" },
+                "location":         { "type": "geo_point" }
+              }
+            }
+          }
+        },
+
+        "user_agent": {
+          "properties": {
+            "original":          { "type": "keyword" },
+            "name":              { "type": "keyword" },
+            "version":           { "type": "keyword" },
+            "os": {
+              "properties": {
+                "name":          { "type": "keyword" },
+                "full":          { "type": "keyword" },
+                "version":       { "type": "keyword" },
+                "type":          { "type": "keyword" }
+              }
+            },
+            "device": {
+              "properties": {
+                "name":          { "type": "keyword" }
+              }
+            }
+          }
+        },
+
+        "log": {
+          "properties": {
+            "level":             { "type": "keyword" },
+            "logger":            { "type": "keyword" }
+          }
+        },
+
+        "host": {
+          "properties": {
+            "hostname":          { "type": "keyword" },
+            "ip":                { "type": "ip" }
+          }
+        },
+
+        "tags":                  { "type": "keyword" },
+        "labels": {
+          "type": "object",
+          "dynamic": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "description": "ECS enrichment pipeline for web traffic logs: user-agent parsing, GeoIP, outcome classification",
+  "processors": [
+    {
+      "user_agent": {
+        "field": "user_agent.original",
+        "target_field": "user_agent",
+        "ignore_missing": true
+      }
+    },
+    {
+      "geoip": {
+        "field": "client.ip",
+        "target_field": "client.geo",
+        "properties": ["country_iso_code", "country_name", "city_name", "location"],
+        "ignore_missing": true,
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "description": "Set event.outcome based on HTTP status code",
+        "lang": "painless",
+        "source": "def status = ctx?.http?.response?.status_code; if (status == null) { ctx.event.outcome = 'unknown'; } else if (status >= 200 && status < 400) { ctx.event.outcome = 'success'; } else if (status >= 400) { ctx.event.outcome = 'failure'; } else { ctx.event.outcome = 'unknown'; }"
+      }
+    },
+    {
+      "set": {
+        "field": "event.dataset",
+        "value": "webtraffic.access"
+      }
+    },
+    {
+      "set": {
+        "field": "event.module",
+        "value": "webtraffic"
+      }
+    }
+  ],
+  "on_failure": [
+    {
+      "set": {
+        "field": "error.message",
+        "value": "{{ _ingest.on_failure_message }}"
+      }
+    },
+    {
+      "set": {
+        "field": "tags",
+        "value": ["pipeline_error"]
+      }
+    }
+  ]
+}
